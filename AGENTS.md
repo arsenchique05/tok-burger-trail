@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The app reads branches, menu and orders only from the user's Django REST API; keep `BASE_URL` centralized in `src/lib/api.ts` and do not introduce mock data or a local database.
