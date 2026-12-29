@@ -54,8 +54,12 @@ import {
 } from "@/lib/storage";
 
 export const Route = createFileRoute("/")({
-  validateSearch: (search): { repeat?: boolean } =>
-    search["repeat"] === "1" ? { repeat: true } : {},
+  validateSearch: (search): { repeat?: boolean; home?: boolean } => ({
+    ...(search["repeat"] === "1" ? { repeat: true } : {}),
+    ...(search["home"] === true || search["home"] === "true" || search["home"] === "1"
+      ? { home: true }
+      : {}),
+  }),
   head: () => ({
     meta: [
       { title: "Tok Burger — бургеры рядом" },
@@ -78,7 +82,7 @@ export const Route = createFileRoute("/")({
 type Screen = "branches" | "menu" | "checkout";
 
 function Index() {
-  const { repeat } = Route.useSearch();
+  const { repeat, home } = Route.useSearch();
   const navigate = Route.useNavigate();
   const [screen, setScreen] = useState<Screen>("branches");
   const [branchId, setBranchId] = useState<number | null>(null);
@@ -115,6 +119,14 @@ function Index() {
   useEffect(() => {
     if (storageLoaded) writeStoredCart({ branchId, items: cart });
   }, [branchId, cart, storageLoaded]);
+
+  useEffect(() => {
+    if (home) {
+      restoreAttempted.current = true;
+      setScreen("branches");
+      setNotice(null);
+    }
+  }, [home]);
 
   useEffect(() => {
     if (restoreAttempted.current || !storageLoaded || !branchesQuery.data || repeat) return;
@@ -254,7 +266,8 @@ function Index() {
         <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
           <BrandLink
             onClick={() => {
-              setScreen(selectedBranch ? "menu" : "branches");
+              restoreAttempted.current = true;
+              setScreen("branches");
               setNotice(null);
             }}
           />

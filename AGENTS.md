@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 
 - The app reads branches, menu and orders only from the user's Django REST API; keep `BASE_URL` centralized in `src/lib/api.ts` and do not introduce mock data or a local database.
+- Keep brand and welcome imagery in public/ and reference root-relative file paths, so GitHub exports and local runs do not depend on Lovable asset serving.

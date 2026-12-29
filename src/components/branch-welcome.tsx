@@ -1,5 +1,4 @@
 import { ArrowDown, MapPin, ShoppingBag, Truck } from "lucide-react";
-import burger from "@/assets/burger-welcome.png.asset.json";
 import { Button } from "@/components/ui/button";
 
 export function BranchWelcome() {
@@ -38,7 +37,7 @@ export function BranchWelcome() {
         </div>
         <div className="relative mx-auto w-full max-w-sm sm:max-w-none">
           <img
-            src={burger.url}
+            src="/burger-welcome.png"
             alt="Сочный бургер с сыром, салатом и хрустящей булочкой"
             width={1024}
             height={1024}

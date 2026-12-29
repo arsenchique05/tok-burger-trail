@@ -3,6 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
+import { Route as HomeRoute } from "@/routes/index";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -13,5 +14,14 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/");
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+
+  it("keeps explicit home navigation so a saved cart cannot reopen the branch menu", () => {
+    const validateSearch = HomeRoute.options.validateSearch;
+    if (typeof validateSearch !== "function") throw new Error("Missing home search validator");
+
+    expect(validateSearch({ home: true })).toEqual({ home: true });
+    expect(validateSearch({ home: "true" })).toEqual({ home: true });
+    expect(validateSearch({})).toEqual({});
   });
 });
