@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { BrandLink } from "@/components/brand-link";
 import { ErrorState, LoadingState } from "@/components/states";
 import { getErrorMessage, getOrder, type Courier } from "@/lib/api";
 import {
@@ -276,9 +277,7 @@ function OrderShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <header className="border-b bg-background">
         <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" className="font-display text-lg font-extrabold tracking-tight">
-            TOK <span className="text-primary">BURGER</span>
-          </Link>
+          <BrandLink />
           <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
             демо-заказ
           </span>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -20,6 +20,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { ErrorState, LoadingState } from "@/components/states";
 import { ProductImage } from "@/components/product-image";
 import { QuantityControl } from "@/components/quantity-control";
+import { BrandLink } from "@/components/brand-link";
+import { BranchWelcome } from "@/components/branch-welcome";
 import {
   getBranches,
   getErrorMessage,
@@ -250,13 +252,12 @@ function Index() {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
-          <Link
-            to="/"
-            className="font-display text-lg font-extrabold tracking-tight"
-            aria-label="Tok Burger — на главную"
-          >
-            TOK <span className="text-primary">BURGER</span>
-          </Link>
+          <BrandLink
+            onClick={() => {
+              setScreen(selectedBranch ? "menu" : "branches");
+              setNotice(null);
+            }}
+          />
           {screen !== "branches" && !repeat ? (
             <Button
               type="button"
@@ -270,12 +271,17 @@ function Index() {
             </Button>
           ) : (
             <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-              демо-меню
+              Бургеры рядом
             </span>
           )}
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl px-4 pb-32 pt-6 sm:px-6 sm:pt-8">{content}</main>
+      <main className="mx-auto w-full max-w-5xl px-4 pb-32 pt-6 sm:px-6 sm:pt-8">
+        {screen === "branches" && !repeat ? <BranchWelcome /> : null}
+        <div id="branches-list" className="scroll-mt-24">
+          {content}
+        </div>
+      </main>
     </div>
   );
 }
@@ -295,26 +301,6 @@ function BranchSelection({
 }) {
   return (
     <>
-      <section className="relative overflow-hidden rounded-3xl bg-foreground px-6 py-8 text-background sm:px-10 sm:py-12">
-        <div
-          className="absolute -right-8 -top-12 size-40 rounded-full bg-primary/80"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -bottom-16 right-16 size-32 rounded-full bg-accent/80"
-          aria-hidden="true"
-        />
-        <p className="relative text-xs font-extrabold uppercase tracking-[0.2em] text-accent">
-          01 / Ваш филиал
-        </p>
-        <h1 className="relative mt-4 max-w-xl font-display text-3xl font-extrabold leading-tight sm:text-5xl">
-          Выберите, где готовить
-        </h1>
-        <p className="relative mt-4 max-w-md text-sm leading-6 text-background/75 sm:text-base">
-          Один клик — и вы уже ближе к своему бургеру. Доставка или самовывоз — решайте сами.
-        </p>
-      </section>
-
       {notice ? <Notice text={notice} /> : null}
 
       <section className="mt-8" aria-labelledby="branches-title">
@@ -324,7 +310,7 @@ function BranchSelection({
               Tok Burger
             </p>
             <h2 id="branches-title" className="mt-1 font-display text-xl font-bold">
-              Филиалы рядом
+              Выберите филиал для заказа
             </h2>
           </div>
           <span className="text-sm font-semibold text-muted-foreground">
@@ -336,6 +322,7 @@ function BranchSelection({
             <button
               key={branch.id}
               type="button"
+              aria-label={`Выбрать филиал ${branch.name}`}
               className="group flex items-center gap-4 rounded-2xl border bg-card p-5 text-left shadow-sm transition hover:border-primary hover:shadow-md"
               onClick={() => onSelect(branch)}
             >
@@ -352,6 +339,9 @@ function BranchSelection({
                 <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-foreground">
                   <Clock3 aria-hidden="true" className="size-3.5 text-primary" />
                   {branch.working_hours}
+                </span>
+                <span className="mt-3 flex items-center gap-2 text-sm font-extrabold text-primary">
+                  Заказать здесь <ArrowRight aria-hidden="true" className="size-4" />
                 </span>
               </span>
               <ArrowRight
